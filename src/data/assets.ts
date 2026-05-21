@@ -1,0 +1,16 @@
+export const media = {
+  heroVideo: new URL('../pic/WhatsApp Video 2026-05-13 at 2.53.41 PM.mp4', import.meta.url).href,
+  setLinked: new URL('../pic/WhatsApp Image 2026-05-13 at 2.54.16 PM.jpeg', import.meta.url).href,
+  leafNecklace: new URL('../pic/4.jpeg', import.meta.url).href,
+  squareSet: new URL('../pic/WhatsApp Image 2026-05-13 at 2.53.58 PM.jpeg', import.meta.url).href,
+  ringHand: new URL('../pic/6.jpeg', import.meta.url).href,
+  weddingCollage: new URL('../pic/J.jpeg', import.meta.url).href,
+  mustardWedding: new URL('../pic/JH.jpeg', import.meta.url).href,
+  starSet: new URL('../pic/BJK.jpeg', import.meta.url).href,
+  baguetteSet: new URL('../pic/BN.jpeg', import.meta.url).href,
+  yaraWhite: new URL('../pic/FGHJ.jpeg', import.meta.url).href,
+  yaraOrange: new URL('../pic/GHJ.jpeg', import.meta.url).href,
+  yaraPink: new URL('../pic/image.png', import.meta.url).href,
+  linkedSetAlt: new URL('../pic/3.jpeg', import.meta.url).href,
+  squareSetAlt: new URL('../pic/WhatsApp Image 2026-05-13 at 2.54.15 PM.jpeg', import.meta.url).href,
+};
