@@ -7,7 +7,7 @@ export default function About() {
       <section className="relative py-24 lg:py-32 overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="https://images.unsplash.com/photo-1596944924616-7b38e7cfac36?w=1600&h=600&fit=crop"
+            src="/images/JH.jpeg"
             alt="Rimas Jewelry"
             className="w-full h-full object-cover"
           />
@@ -46,7 +46,7 @@ export default function About() {
           </div>
           <div className="relative">
             <img
-              src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600&h=700&fit=crop"
+              src="/images/WhatsApp Image 2026-05-13 at 2.54.16 PM.jpeg"
               alt="Notre histoire"
               className="rounded-2xl shadow-xl w-full"
             />

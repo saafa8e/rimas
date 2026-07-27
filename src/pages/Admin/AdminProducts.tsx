@@ -100,7 +100,7 @@ export default function AdminProducts() {
         metal: formData.metal,
         color: formData.color,
         style: formData.style,
-        images: ['https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&h=600&fit=crop'],
+        images: ['/images/4.jpeg'],
         description: formData.description,
         materials: formData.materials,
         dimensions: formData.dimensions,

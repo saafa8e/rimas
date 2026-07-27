@@ -20,10 +20,10 @@ interface Collection {
 }
 
 const initialCategories: Category[] = [
-  { id: '1', name: 'Bagues', slug: 'bagues', description: 'Bagues de tous styles : classiques, bohèmes, minimalistes', productCount: 3, image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=200&h=200&fit=crop', active: true },
-  { id: '2', name: 'Colliers', slug: 'colliers', description: 'Colliers, ras du cou, sautoirs et pendentifs', productCount: 3, image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=200&h=200&fit=crop', active: true },
-  { id: '3', name: 'Bracelets', slug: 'bracelets', description: 'Bracelets chaîne, joncs et bracelets de perles', productCount: 3, image: 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=200&h=200&fit=crop', active: true },
-  { id: '4', name: "Boucles d'Oreilles", slug: 'boucles-oreilles', description: 'Puces, créoles, pendantes et clips', productCount: 3, image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=200&h=200&fit=crop', active: true },
+  { id: '1', name: 'Bagues', slug: 'bagues', description: 'Bagues de tous styles : classiques, bohèmes, minimalistes', productCount: 3, image: '/images/BJK.jpeg', active: true },
+  { id: '2', name: 'Colliers', slug: 'colliers', description: 'Colliers, ras du cou, sautoirs et pendentifs', productCount: 3, image: '/images/WhatsApp Image 2026-05-13 at 2.53.58 PM.jpeg', active: true },
+  { id: '3', name: 'Bracelets', slug: 'bracelets', description: 'Bracelets chaîne, joncs et bracelets de perles', productCount: 3, image: '/images/GHJ.jpeg', active: true },
+  { id: '4', name: "Boucles d'Oreilles", slug: 'boucles-oreilles', description: 'Puces, créoles, pendantes et clips', productCount: 3, image: '/images/WhatsApp Image 2026-05-13 at 2.54.15 PM.jpeg', active: true },
 ];
 
 const initialCollections: Collection[] = [
@@ -63,7 +63,7 @@ export default function AdminCategories() {
     } else {
       setCategories(prev => [...prev, {
         id: Date.now().toString(), ...catForm, productCount: 0,
-        image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=200&h=200&fit=crop', active: true
+        image: '/images/JH.jpeg', active: true
       }]);
     }
     setShowCatModal(false);

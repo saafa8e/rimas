@@ -8,10 +8,10 @@ export default function Home() {
   const newArrivals = products.filter(p => p.badge === 'new' || p.collection.includes('nouveautes')).slice(0, 4);
 
   const categories = [
-    { name: 'Bagues', slug: 'bagues', image: 'https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=500&h=600&fit=crop', count: products.filter(p => p.category === 'bagues').length },
-    { name: 'Colliers', slug: 'colliers', image: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=500&h=600&fit=crop', count: products.filter(p => p.category === 'colliers').length },
-    { name: 'Bracelets', slug: 'bracelets', image: 'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?w=500&h=600&fit=crop', count: products.filter(p => p.category === 'bracelets').length },
-    { name: "Boucles d'Oreilles", slug: 'boucles-oreilles', image: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=500&h=600&fit=crop', count: products.filter(p => p.category === 'boucles-oreilles').length },
+    { name: 'Bagues', slug: 'bagues', image: '/images/BJK.jpeg', count: products.filter(p => p.category === 'bagues').length },
+    { name: 'Colliers', slug: 'colliers', image: '/images/BJK.jpeg', count: products.filter(p => p.category === 'colliers').length },
+    { name: 'Bracelets', slug: 'bracelets', image: '/images/FGHJ.jpeg', count: products.filter(p => p.category === 'bracelets').length },
+    { name: "Boucles d'Oreilles", slug: 'boucles-oreilles', image: '/images/JH.jpeg', count: products.filter(p => p.category === 'boucles-oreilles').length },
   ];
 
   return (
@@ -20,7 +20,7 @@ export default function Home() {
       <section className="relative min-h-[85vh] flex items-center overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="https://images.unsplash.com/photo-1515562141589-67f0d569b6c2?w=1600&h=900&fit=crop"
+            src="/images/BN.jpeg"
             alt="Rimas Jewelry"
             className="w-full h-full object-cover"
           />
@@ -135,7 +135,7 @@ export default function Home() {
       <section className="relative py-20 lg:py-28 overflow-hidden">
         <div className="absolute inset-0">
           <img
-            src="https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1600&h=600&fit=crop"
+            src="/images/J.jpeg"
             alt="Promotion"
             className="w-full h-full object-cover"
           />

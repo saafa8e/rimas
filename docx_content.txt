@@ -1,0 +1,196 @@
+﻿                                                
+Cahier de charge non technique Rimas 
+jewlery
+á:
+1. PrÚsentation du projet
+Nous souhaitons mettre en place un site web e
+commerce pour la vente de bijoux(bagues, colliers, bracelets, boucles dÆoreilles, etc.), afin de dÚvelopper notre activitÚ en ligne et de valoriser notre univers de marque.
+- Nom de l
+a marque: Rimas 
+jewelry
+- ActivitÚ : Vente de bijoux 
+- Situation actuelle : Vente en boutique 
+Objectif principal :  
+Disposer dÆun site e
+commerce professionnel, simple dÆutilisation, permettant Ó nos clients dÆacheter nos bijoux en ligne en toute confiance.
+ 2. Objectifs du site
+ 2.1 Objectifs commerciaux
+- Vendre nos bijoux en ligne Ó une clientÞle nationale 
+- Augmenter notre chiffre dÆaffaires et notre notoriÚtÚ  
+- Proposer des collections rÚguliÞres (nouveautÚs, Úditions limitÚes, etc.)
+2.2 Objectifs dÆimage
+- Mettre en valeur la qualitÚ et le design de nos bijoux  
+- Renforcer lÆunivers de notre marque 
+- Inspirer confiance (photos professionnelles, avis clients, informations claires)
+ 2.3 Objectifs relation client
+- FidÚliser les clients (newsletter, offres, suivi de commande)  
+- RÚduire les questions rÚpÚtitives grÔce Ó une FAQ claire  
+- Faciliter le contact (formulaire, e
+mail, Úventuellement tÚlÚphone)
+3. Public cible
+- Sexe : femmes 
+/ hommes
+ 
+- Tranche dÆÔge : 
+6
+û5
+0
+ ans 
+- Positionnement : entrÚe de gamme / milieu de gamme / haut de gamme 
+- Centres dÆintÚrÛt : bijoux, mode, cadeaux, occasions spÚciales (anniversaires, fianþailles, mariagesà)
+Contraintes liÚes Ó ce public :
+- Site agrÚable et esthÚtique, trÞs orientÚ visuel  
+- Navigation simple, surtout sur mobile  
+- Informations claires sur les matÚriaux ( plaquÚ, acier, hypoallergÚnique, etc.)
+4. Structure et pages principales
+4.1 Menu principal envisagÚ
+- Accueil  
+- Boutique  
+  - Bagues  
+  - Colliers  
+  - Bracelets  
+  - Boucles dÆoreilles  
+  - Collections (NouveautÚs, Best-sellers, Mariage & Fianþailles, Cadeauxà)  
+- └ propos  
+- Guide des tailles (bagues, colliersà)  
+- FAQ  
+- Blog / Conseils (entretien des bijoux, idÚes cadeaux) ù optionnel  
+- Contact  
+- Mon compte  
+- Panier
+4.2 Pages clÚs
+1. Accueil
+   - Mise en avant dÆune collection phare ou de nouveautÚs  
+   - Mise en avant de promotions / offres spÚciales  
+   - SÚlection de bijoux best-sellers  
+   - Bloc dÆinscription Ó la newsletter
+2. Pages catÚgories
+   - Affichage des bijoux avec photos  
+   - Filtres : type de bijou, mÚtal (plaquÚ, acierà), couleur, prix, style (classique, bohÞme, minimaliste, etc.)  
+3. Pages produits
+   - Photos HD (plusieurs angles, zoom, Úventuellement vidÚo ou vue 360░)  
+   - Nom du bijou  
+   - Prix  
+   - Description dÚtaillÚe :  
+     - MatÚriaux (plaquÚ or, acier inoxydableà)  
+     - Dimensions (taille de bague, longueur de cha¯neà)  
+     - Conseils dÆentretien  
+   - Variantes (taille, couleur, mÚtalà)  
+   - Stock (en stock / rupture / en prÚcommande)  
+   - Bouton ôAjouter au panierö  
+   - Produits associÚs (ôVous aimerez aussiàö)  
+   - Avis clients (note + commentaire)
+4. Mon compte
+   - CrÚation de compte / connexion  
+   - Suivi de commande (statut : en prÚparation, expÚdiÚe, livrÚeà)  
+   - Gestion des adresses (facturation / livraison)
+5. Panier & commande
+   - Panier : rÚcapitulatif des articles, quantitÚs modifiables, suppression possible  
+   - Affichage clair : prix unitaire, total, frais de livraison estimÚs  
+   - Champ code promo  
+   - Tunnel de commande en plusieurs Útapes simples :  
+     1. CoordonnÚes  
+     2. Adresse de livraison  
+     3. Mode de livraison  
+     4. Mode de paiement  
+     5. RÚcapitulatif et validation  
+   - Page de confirmation + e
+mail rÚcapitulatif
+6. └ propos
+   - Engagements (qualitÚ, garanties, mÚtaux sans nickel, etc.)
+7. Guide des tailles
+   - Guide pour mesurer sa taille de bague  
+   - Longueurs de colliers (choker, ras du cou, sautoirà)  
+   - Conseils pour bien choisir la taille
+8. FAQ
+   - Livraison (dÚlais, frais, zones livrÚes)  
+   - Retours / Úchanges / remboursements  
+   - Paiements acceptÚs  
+   - Garantie des bijoux  
+   - Entretien des bijoux
+9. Contact
+   - Formulaire de contact  
+   - Adresse e
+mail  
+   - TÚlÚphone (si souhaitÚ)  
+   - Adresse physique 
+10. Pages lÚgales
+   - Mentions lÚgales  
+   - CGV (spÚcifiques Ó la vente de bijoux)  
+   - Politique de cookies
+5. FonctionnalitÚs attendues
+5.1 C¶tÚ utilisateur
+- Recherche par mot-clÚ (ex. ôbague orö, ôbracelet perlesö)  
+- Filtres avancÚs dans la boutique (type, mÚtal, prix, couleur, taille)  
+- CrÚation de compte client (mais possibilitÚ de commander en invitÚ si possible)  
+- Inscription simple Ó la newsletter  
+- Ajout de produits en favoris / 
+wishlist
+ (si possible)  
+- Partage de produits sur les rÚseaux sociaux (boutons de partage)
+ 5.2 C¶tÚ administrateur (gestion du site)
+Sans entrer dans les dÚtails techniques, nous avons besoin de pouvoir :
+- Ajouter, modifier, supprimer des produits facilement  
+- GÚrer les catÚgories et collections  
+- Mettre Ó jour les stocks  
+- GÚrer les commandes (consultation, changement de statut, export Úventuel)  
+- GÚrer les codes promo (montant, pourcentage, durÚe de validitÚ)  
+- GÚrer les contenus (textes, images, banniÞres, articles de blog)
+ 5.3 Paiement
+Modes de paiement souhaitÚs :
+- 
+Paiement juste 
+a
+ la remuse 
+Exigences :
+- Processus de paiement simple et rassurant  
+- Envoi automatique dÆun e
+mail de confirmation de commande  
+- Affichage clair des montants (bijoux, livraison, total)
+ 5.4 Livraison
+- Plusieurs modes de livraison : standard, express 
+- DÚlais et tarifs clairs avant la validation de la commande  
+- Envoi dÆun e
+mail avec le numÚro de suivi (si disponible)  
+6. Contenus Ó prÚvoir
+ 6.1 Textes
+- PrÚsentation de la marque (└ propos)  
+- Descriptions de catÚgories (bagues, colliers, etc.)  
+- Fiches produits dÚtaillÚes  
+- Guide des tailles  
+- FAQ  
+- Mentions lÚgales
+Responsable de la rÚdaction : [vous / une personne interne / un rÚdacteur]  
+Validation des contenus : [nom / fonction]
+ 6.2 Photos et visuels
+- Logo de la marque  
+- Charte graphique (couleurs, typographies, style)  
+- Photos produits de haute qualitÚ (fond neutre + Úventuellement mises en scÞne)  
+- BanniÞres pour la page dÆaccueil (collections, promotions)
+Fournis par : [photographe, graphiste, interne, etc.]
+ 7. Charte graphique & univers
+- Style souhaitÚ : luxe, ÚpurÚ, romantique, bohÞme, moderneà
+- Couleurs principales : ex. blanc, dorÚ, beige
+- Ambiance gÚnÚrale : ÚlÚgante, raffinÚe, mettant en valeur les bijoux
+ 8. Aspects juridiques et confiance
+- Respect des obligations lÚgales (dÚlai de rÚtractation, informations prÚcontractuellesà)  
+- Respect du RGPD (gestion des donnÚes personnelles, newsletter, cookies)  
+- Informations claires sur :  
+  - MÚtaux utilisÚs (ex. hypoallergÚniques, sans nickel)  
+  - Garanties (durÚe, conditions)  
+  - Conditions de retours et Úchanges  
+ 9. Organisation, planning et budget
+ 9.
+1
+ Planning souhaitÚ
+- Validation du cahier des charges : [date]  
+- Conception graphique (maquettes) : [pÚriode]  
+- IntÚgration / mise en place : [pÚriode]  
+- Tests et corrections : [pÚriode]  
+- Mise en ligne : [date souhaitÚe]
+ 9.
+2
+Budget
+- Fourchette budgÚtaire globale : [Ó dÚfinir]  
+- Incluant : crÚation graphique, mise en place du site, configuration e
+commerce, formation de base Ó la gestion du site (si nÚcessaire).
