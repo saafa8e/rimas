@@ -3,7 +3,7 @@ export interface Product {
   name: string;
   price: number;
   originalPrice?: number;
-  category: 'bagues' | 'colliers' | 'bracelets' | 'boucles-oreilles';
+  category: 'bagues' | 'colliers' | 'bracelets' | 'boucles-oreilles' | 'parfums';
   collection: string[];
   metal: string;
   color: string;
@@ -238,13 +238,71 @@ export const products: Product[] = [
     rating: 4.8,
     reviews: 65
   },
+  {
+    id: 13,
+    name: "Eau de Parfum Rimas Élégance",
+    price: 250,
+    originalPrice: 300,
+    category: "parfums",
+    collection: ["nouveautes", "bestseller"],
+    metal: "-",
+    color: "Or",
+    style: "Classique",
+    images: ["/images/BN.jpeg"],
+    description: "Un parfum envoûtant qui incarne l'élégance et le raffinement. Notes de tête florales, cœur boisé et fond ambré pour une signature olfactive unique.",
+    materials: "Eau de parfum concentrée, flacon en verre plaqué or.",
+    dimensions: "100ml",
+    care: "Conserver à l'abri de la lumière et de la chaleur.",
+    inStock: true,
+    rating: 4.9,
+    reviews: 42,
+    badge: "bestseller"
+  },
+  {
+    id: 14,
+    name: "Rimas Nuit Dorée",
+    price: 280,
+    category: "parfums",
+    collection: ["nouveautes"],
+    metal: "-",
+    color: "Or",
+    style: "Classique",
+    images: ["/images/4.jpeg"],
+    description: "Un parfum mystérieux et captivant pour les soirées d'exception. Des notes orientales riches et sensuelles qui laissent une empreinte inoubliable.",
+    materials: "Eau de parfum premium, flacon artisanal.",
+    dimensions: "100ml",
+    care: "Conserver à l'abri de la lumière et de la chaleur.",
+    inStock: true,
+    rating: 4.7,
+    reviews: 28,
+    badge: "new"
+  },
+  {
+    id: 15,
+    name: "Rimas Rose Mystique",
+    price: 220,
+    category: "parfums",
+    collection: ["nouveautes", "cadeaux"],
+    metal: "-",
+    color: "Or Rose",
+    style: "Classique",
+    images: ["/images/6.jpeg"],
+    description: "Une fragrance délicate et féminine aux notes de rose de Damas, jasmin et musc blanc. Le cadeau parfait pour sublimer sa féminité.",
+    materials: "Eau de parfum naturelle, flacon en cristal.",
+    dimensions: "50ml",
+    care: "Conserver à l'abri de la lumière et de la chaleur.",
+    inStock: true,
+    rating: 4.8,
+    reviews: 35
+  },
 ];
 
 export const categoryNames: Record<string, string> = {
   'bagues': 'Bagues',
   'colliers': 'Colliers',
   'bracelets': 'Bracelets',
-  'boucles-oreilles': "Boucles d'Oreilles"
+  'boucles-oreilles': "Boucles d'Oreilles",
+  'parfums': 'Parfums'
 };
 
 export const collections = [

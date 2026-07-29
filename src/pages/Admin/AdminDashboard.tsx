@@ -4,7 +4,7 @@ import {
   ArrowUpRight, Eye, Clock, AlertTriangle, CheckCircle, XCircle,
   BarChart3, PieChart, HandCoins
 } from 'lucide-react';
-import { products, categoryNames } from '../../data/products';
+import { useProducts } from '../../contexts/ProductContext';
 
 interface Order {
   id: string;
@@ -54,6 +54,7 @@ export default function AdminDashboard() {
   const [period, setPeriod] = useState('month');
   const [orders, setOrders] = useState<Order[]>([]);
   const [clients, setClients] = useState<Client[]>([]);
+  const { products, categoryNames } = useProducts();
   const maxRevenue = Math.max(...revenueData.map(d => d.value));
 
   useEffect(() => {
@@ -67,7 +68,7 @@ export default function AdminDashboard() {
   const pendingOrders = orders.filter(o => o.status === 'en-attente').length;
 
   const stats = [
-    { label: "Chiffre d'affaires", value: totalRevenue > 0 ? `${totalRevenue.toFixed(0)}€` : '0€', change: orders.length > 0 ? `${orders.length} commandes` : 'Aucune commande', icon: DollarSign, color: 'bg-emerald-500' },
+    { label: "Chiffre d'affaires", value: totalRevenue > 0 ? `${totalRevenue.toFixed(0)} DH` : '0 DH', change: orders.length > 0 ? `${orders.length} commandes` : 'Aucune commande', icon: DollarSign, color: 'bg-emerald-500' },
     { label: 'Commandes', value: String(orders.length), change: pendingOrders > 0 ? `${pendingOrders} en attente` : 'Tout à jour', icon: ShoppingCart, color: 'bg-blue-500' },
     { label: 'Produits', value: String(products.length), change: `${products.filter(p => p.inStock).length} en stock`, icon: Package, color: 'bg-purple-500' },
     { label: 'Clients inscrits', value: String(clients.length), change: clients.length > 0 ? 'Clients actifs' : 'Aucun inscrit', icon: Users, color: 'bg-yellow-500' },
@@ -92,7 +93,7 @@ export default function AdminDashboard() {
     .map(p => ({
       name: p.name,
       sales: p.reviews,
-      revenue: `${(p.price * p.reviews).toFixed(0)}€`,
+      revenue: `${(p.price * p.reviews).toFixed(0)} DH`,
       image: p.images[0],
       inStock: p.inStock,
     }));
@@ -127,9 +128,8 @@ export default function AdminDashboard() {
             <button
               key={p}
               onClick={() => setPeriod(p)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
-                period === p ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'
-              }`}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${period === p ? 'bg-white text-gray-900 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+                }`}
             >
               {p === 'week' ? 'Semaine' : p === 'month' ? 'Mois' : 'Année'}
             </button>
@@ -141,9 +141,8 @@ export default function AdminDashboard() {
       {alerts.length > 0 && (
         <div className="mb-6 space-y-2">
           {alerts.slice(0, 3).map((alert, i) => (
-            <div key={i} className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm ${
-              alert.type === 'danger' ? 'bg-red-50 text-red-700 border border-red-100' : 'bg-amber-50 text-amber-700 border border-amber-100'
-            }`}>
+            <div key={i} className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm ${alert.type === 'danger' ? 'bg-red-50 text-red-700 border border-red-100' : 'bg-amber-50 text-amber-700 border border-amber-100'
+              }`}>
               <alert.icon size={16} />
               <span>{alert.message}</span>
             </div>
@@ -177,7 +176,7 @@ export default function AdminDashboard() {
             <PieChart size={18} className="text-gray-500" />
             <h2 className="font-semibold text-gray-900">État du stock</h2>
           </div>
-          
+
           <div className="relative w-32 h-32 mx-auto mb-4">
             <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
               <circle cx="18" cy="18" r="15.5" fill="none" stroke="#f3f4f6" strokeWidth="3" />
@@ -221,7 +220,7 @@ export default function AdminDashboard() {
             <BarChart3 size={18} className="text-gray-500" />
             <h2 className="font-semibold text-gray-900">Stock par catégorie</h2>
           </div>
-          
+
           <div className="space-y-4">
             {categoryBreakdown.map(cat => (
               <div key={cat.key}>
@@ -256,7 +255,7 @@ export default function AdminDashboard() {
               <div>
                 <p className="text-sm font-medium text-amber-800">Attention au stock</p>
                 <p className="text-xs text-amber-600 mt-0.5">
-                  {outOfStockCount} produit{outOfStockCount > 1 ? 's' : ''} en rupture de stock. 
+                  {outOfStockCount} produit{outOfStockCount > 1 ? 's' : ''} en rupture de stock.
                   <a href="#/admin/produits" className="underline ml-1">Gérer les produits →</a>
                 </p>
               </div>
@@ -279,7 +278,7 @@ export default function AdminDashboard() {
               <div key={i} className="flex-1 flex flex-col items-center gap-1">
                 <div className="w-full relative group">
                   <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-800 text-white text-[10px] px-2 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none z-10">
-                    {d.value.toLocaleString()}€
+                    {d.value.toLocaleString()} DH
                   </div>
                   <div
                     className={`w-full rounded-t-md transition-all hover:opacity-80 ${i === revenueData.length - 1 ? 'bg-gradient-to-t from-yellow-500 to-yellow-400' : 'bg-gradient-to-t from-gray-300 to-gray-200'}`}
@@ -371,7 +370,7 @@ export default function AdminDashboard() {
                         </span>
                       </td>
                       <td className="py-3 pr-4">
-                        <span className="text-sm font-semibold text-gray-900">{order.total.toFixed(2)}€</span>
+                        <span className="text-sm font-semibold text-gray-900">{order.total.toFixed(2)} DH</span>
                       </td>
                       <td className="py-3">
                         <span className={`px-2.5 py-1 rounded-lg text-xs font-medium ${s.color}`}>

@@ -1,0 +1,10 @@
+fixer ses problemes 
+toute les prix en dh 
+ajouter une splash screen moderne avec une image de plusieur pague avec un animation de chargement et le nom de site et une chance class et calm 
+le client peut connecter avant de faire une commande important il ne peut pas passer une commande sant inscription 
+connecter  une base de donner my sql "rimas" avec ses donner 
+ajouter une section de parfums dans gategorie boutique 
+chanque compt doit continent sa propre panier et les info de chaque user separer et formulaire requirement et securuser 
+connecter dashbord avec site 
+fix les modification dans dashboad ne pas stocker bien et ne pas sauvegarder correctement
+p 

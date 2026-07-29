@@ -1,13 +1,14 @@
 import { useState } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { Heart, ShoppingBag, Star, Share2, Truck, Shield, RotateCcw, ChevronRight, Minus, Plus } from 'lucide-react';
-import { products } from '../data/products';
+import { useProducts } from '../contexts/ProductContext';
 import { useCart } from '../contexts/CartContext';
 import { useWishlist } from '../contexts/WishlistContext';
 import ProductCard from '../components/ProductCard';
 
 export default function ProductDetail() {
   const { id } = useParams();
+  const { products } = useProducts();
   const product = products.find(p => p.id === Number(id));
   const { addToCart } = useCart();
   const { isInWishlist, toggleWishlist } = useWishlist();
@@ -72,9 +73,8 @@ export default function ProductDetail() {
               <button
                 key={i}
                 onClick={() => setSelectedImage(i)}
-                className={`w-20 h-20 rounded-xl overflow-hidden border-2 transition-all ${
-                  selectedImage === i ? 'border-gold-500 shadow-lg' : 'border-transparent opacity-60 hover:opacity-100'
-                }`}
+                className={`w-20 h-20 rounded-xl overflow-hidden border-2 transition-all ${selectedImage === i ? 'border-gold-500 shadow-lg' : 'border-transparent opacity-60 hover:opacity-100'
+                  }`}
               >
                 <img src={img} alt="" className="w-full h-full object-cover" />
               </button>
@@ -85,12 +85,11 @@ export default function ProductDetail() {
         {/* Info */}
         <div>
           {product.badge && (
-            <span className={`inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider mb-4 ${
-              product.badge === 'new' ? 'bg-emerald-100 text-emerald-700' :
+            <span className={`inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider mb-4 ${product.badge === 'new' ? 'bg-emerald-100 text-emerald-700' :
               product.badge === 'bestseller' ? 'bg-gold-100 text-gold-700' :
-              product.badge === 'limited' ? 'bg-rose-100 text-rose-700' :
-              'bg-red-100 text-red-700'
-            }`}>
+                product.badge === 'limited' ? 'bg-rose-100 text-rose-700' :
+                  'bg-red-100 text-red-700'
+              }`}>
               {product.badge === 'new' ? 'Nouveau' : product.badge === 'bestseller' ? 'Best-seller' : product.badge === 'limited' ? 'Édition limitée' : 'Promo'}
             </span>
           )}
@@ -111,10 +110,10 @@ export default function ProductDetail() {
 
           {/* Price */}
           <div className="flex items-center gap-3 mb-6">
-            <span className="text-3xl font-bold text-charcoal">{product.price}€</span>
+            <span className="text-3xl font-bold text-charcoal">{product.price} DH</span>
             {product.originalPrice && (
               <>
-                <span className="text-lg text-warm-gray line-through">{product.originalPrice}€</span>
+                <span className="text-lg text-warm-gray line-through">{product.originalPrice} DH</span>
                 <span className="text-sm font-bold text-red-500 bg-red-50 px-2 py-1 rounded-full">
                   -{Math.round((1 - product.price / product.originalPrice) * 100)}%
                 </span>
@@ -138,11 +137,10 @@ export default function ProductDetail() {
                   <button
                     key={size}
                     onClick={() => setSelectedSize(size)}
-                    className={`w-12 h-12 rounded-xl border-2 text-sm font-medium transition-all ${
-                      selectedSize === size
-                        ? 'border-gold-500 bg-gold-50 text-gold-700'
-                        : 'border-gold-100 hover:border-gold-300 text-charcoal'
-                    }`}
+                    className={`w-12 h-12 rounded-xl border-2 text-sm font-medium transition-all ${selectedSize === size
+                      ? 'border-gold-500 bg-gold-50 text-gold-700'
+                      : 'border-gold-100 hover:border-gold-300 text-charcoal'
+                      }`}
                   >
                     {size}
                   </button>
@@ -190,9 +188,8 @@ export default function ProductDetail() {
             </button>
             <button
               onClick={() => toggleWishlist(product)}
-              className={`w-14 rounded-xl border-2 flex items-center justify-center transition-all ${
-                inWishlist ? 'border-rose-500 bg-rose-50 text-rose-500' : 'border-gold-200 hover:border-gold-400 text-warm-gray'
-              }`}
+              className={`w-14 rounded-xl border-2 flex items-center justify-center transition-all ${inWishlist ? 'border-rose-500 bg-rose-50 text-rose-500' : 'border-gold-200 hover:border-gold-400 text-warm-gray'
+                }`}
             >
               <Heart size={20} fill={inWishlist ? 'currentColor' : 'none'} />
             </button>
@@ -206,7 +203,7 @@ export default function ProductDetail() {
             <div className="text-center">
               <Truck size={20} className="mx-auto text-gold-500 mb-1" />
               <p className="text-[10px] font-medium text-charcoal">Livraison offerte</p>
-              <p className="text-[10px] text-warm-gray">dès 100€</p>
+              <p className="text-[10px] text-warm-gray">dès 100 DH</p>
             </div>
             <div className="text-center">
               <RotateCcw size={20} className="mx-auto text-gold-500 mb-1" />
@@ -231,11 +228,10 @@ export default function ProductDetail() {
                 <button
                   key={tab.key}
                   onClick={() => setActiveTab(tab.key)}
-                  className={`pb-3 text-sm font-medium transition-colors border-b-2 ${
-                    activeTab === tab.key
-                      ? 'border-gold-500 text-gold-600'
-                      : 'border-transparent text-warm-gray hover:text-charcoal'
-                  }`}
+                  className={`pb-3 text-sm font-medium transition-colors border-b-2 ${activeTab === tab.key
+                    ? 'border-gold-500 text-gold-600'
+                    : 'border-transparent text-warm-gray hover:text-charcoal'
+                    }`}
                 >
                   {tab.label}
                 </button>

@@ -1,22 +1,24 @@
 import { useState, useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { SlidersHorizontal, X, ChevronDown } from 'lucide-react';
-import { products, categoryNames } from '../data/products';
+import { useProducts } from '../contexts/ProductContext';
 import ProductCard from '../components/ProductCard';
 
 const metals = ['Plaqué or 18k', 'Argent sterling 925', 'Acier inoxydable'];
 const colors = ['Or', 'Argent', 'Or Rose'];
 const styles = ['Classique', 'Minimaliste', 'Bohème'];
 const priceRanges = [
-  { label: 'Moins de 50€', min: 0, max: 50 },
-  { label: '50€ - 100€', min: 50, max: 100 },
-  { label: '100€ - 150€', min: 100, max: 150 },
-  { label: 'Plus de 150€', min: 150, max: 9999 },
+  { label: 'Moins de 50 DH', min: 0, max: 50 },
+  { label: '50 - 100 DH', min: 50, max: 100 },
+  { label: '100 - 200 DH', min: 100, max: 200 },
+  { label: '200 - 300 DH', min: 200, max: 300 },
+  { label: 'Plus de 300 DH', min: 300, max: 9999 },
 ];
 
 type SortOption = 'default' | 'price-asc' | 'price-desc' | 'name' | 'rating';
 
 export default function Shop() {
+  const { products, categoryNames } = useProducts();
   const [searchParams] = useSearchParams();
   const initialCategory = searchParams.get('category') || '';
   const initialCollection = searchParams.get('collection') || '';
@@ -206,9 +208,8 @@ export default function Shop() {
                 <button
                   key={s}
                   onClick={() => setStyle(style === s ? '' : s)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${
-                    style === s ? 'bg-gold-500 text-white border-gold-500' : 'border-gold-200 text-warm-gray hover:border-gold-400'
-                  }`}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${style === s ? 'bg-gold-500 text-white border-gold-500' : 'border-gold-200 text-warm-gray hover:border-gold-400'
+                    }`}
                 >
                   {s}
                 </button>

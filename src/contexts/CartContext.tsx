@@ -1,5 +1,6 @@
-import { createContext, useContext, useState, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { Product } from '../data/products';
+import { useAuth } from './AuthContext';
 
 export interface CartItem {
   product: Product;
@@ -31,11 +32,43 @@ const PROMO_CODES: Record<string, number> = {
   'LOVE20': 20,
 };
 
+function getCartKey(userId: string | undefined) {
+  return userId ? `rimas_cart_${userId}` : 'rimas_cart_guest';
+}
+
+function loadCart(userId: string | undefined): CartItem[] {
+  try {
+    const saved = localStorage.getItem(getCartKey(userId));
+    return saved ? JSON.parse(saved) : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveCart(userId: string | undefined, items: CartItem[]) {
+  localStorage.setItem(getCartKey(userId), JSON.stringify(items));
+}
+
 export function CartProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<CartItem[]>([]);
+  const { user } = useAuth();
+  const userId = user?.id;
+
+  const [items, setItems] = useState<CartItem[]>(() => loadCart(userId));
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [promoCode, setPromoCode] = useState('');
   const [discount, setDiscount] = useState(0);
+
+  // When user changes (login/logout), load that user's cart
+  useEffect(() => {
+    setItems(loadCart(userId));
+    setPromoCode('');
+    setDiscount(0);
+  }, [userId]);
+
+  // Persist cart whenever items change
+  useEffect(() => {
+    saveCart(userId, items);
+  }, [items, userId]);
 
   const addToCart = (product: Product, size?: string) => {
     setItems(prev => {

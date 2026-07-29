@@ -97,17 +97,15 @@ export default function Account() {
         <div className="flex bg-gold-50 rounded-xl p-1 mb-8">
           <button
             onClick={() => { setActiveTab('login'); setError(''); }}
-            className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-              activeTab === 'login' ? 'bg-white text-charcoal shadow-sm' : 'text-warm-gray'
-            }`}
+            className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-colors ${activeTab === 'login' ? 'bg-white text-charcoal shadow-sm' : 'text-warm-gray'
+              }`}
           >
             Connexion
           </button>
           <button
             onClick={() => { setActiveTab('register'); setError(''); }}
-            className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-colors ${
-              activeTab === 'register' ? 'bg-white text-charcoal shadow-sm' : 'text-warm-gray'
-            }`}
+            className={`flex-1 py-2.5 rounded-lg text-sm font-medium transition-colors ${activeTab === 'register' ? 'bg-white text-charcoal shadow-sm' : 'text-warm-gray'
+              }`}
           >
             Inscription
           </button>
@@ -294,11 +292,10 @@ export default function Account() {
           <button
             key={tab.key}
             onClick={() => setAccountTab(tab.key)}
-            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-colors ${
-              accountTab === tab.key
+            className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap transition-colors ${accountTab === tab.key
                 ? 'bg-gold-500 text-white'
                 : 'bg-white border border-gold-100 text-charcoal hover:border-gold-300'
-            }`}
+              }`}
           >
             <tab.icon size={16} /> {tab.label}
           </button>
@@ -363,19 +360,69 @@ export default function Account() {
       )}
 
       {/* Orders Tab */}
-      {accountTab === 'orders' && (
-        <div className="bg-white rounded-2xl border border-gold-100 p-6 lg:p-8">
-          <h2 className="font-serif text-xl font-bold mb-6">Mes commandes</h2>
-          <div className="text-center py-12">
-            <Package size={48} className="text-gold-200 mx-auto mb-4" />
-            <h3 className="font-semibold text-charcoal mb-2">Aucune commande</h3>
-            <p className="text-sm text-warm-gray mb-4">Vous n'avez pas encore passé de commande.</p>
-            <a href="#/boutique" className="inline-block bg-gold-500 text-white px-6 py-2.5 rounded-xl text-sm font-medium hover:bg-gold-600 transition-colors">
-              Découvrir nos bijoux
-            </a>
+      {accountTab === 'orders' && (() => {
+        const allOrders = JSON.parse(localStorage.getItem('rimas_orders') || '[]');
+        const userOrders = allOrders.filter((o: any) =>
+          o.customer?.email?.toLowerCase() === user.email.toLowerCase()
+        );
+        const statusLabels: Record<string, { label: string; color: string }> = {
+          'en-attente': { label: 'En attente', color: 'bg-amber-100 text-amber-700' },
+          'confirmee': { label: 'Confirmée', color: 'bg-blue-100 text-blue-700' },
+          'en-preparation': { label: 'En préparation', color: 'bg-purple-100 text-purple-700' },
+          'prete': { label: 'Prête', color: 'bg-indigo-100 text-indigo-700' },
+          'remise': { label: 'Remise effectuée', color: 'bg-emerald-100 text-emerald-700' },
+          'annulee': { label: 'Annulée', color: 'bg-red-100 text-red-700' },
+        };
+        return (
+          <div className="bg-white rounded-2xl border border-gold-100 p-6 lg:p-8">
+            <h2 className="font-serif text-xl font-bold mb-6">Mes commandes</h2>
+            {userOrders.length === 0 ? (
+              <div className="text-center py-12">
+                <Package size={48} className="text-gold-200 mx-auto mb-4" />
+                <h3 className="font-semibold text-charcoal mb-2">Aucune commande</h3>
+                <p className="text-sm text-warm-gray mb-4">Vous n'avez pas encore passé de commande.</p>
+                <a href="#/boutique" className="inline-block bg-gold-500 text-white px-6 py-2.5 rounded-xl text-sm font-medium hover:bg-gold-600 transition-colors">
+                  Découvrir nos bijoux
+                </a>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {[...userOrders].reverse().map((order: any, idx: number) => {
+                  const s = statusLabels[order.status] || { label: order.status, color: 'bg-gray-100 text-gray-700' };
+                  return (
+                    <div key={idx} className="border border-gold-100 rounded-xl p-5 hover:border-gold-300 transition-colors">
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div>
+                          <p className="text-sm font-bold text-charcoal">{order.id}</p>
+                          <p className="text-xs text-warm-gray mt-0.5">
+                            {new Date(order.date).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+                          </p>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <span className={`px-3 py-1 rounded-full text-xs font-medium ${s.color}`}>{s.label}</span>
+                          <span className="text-sm font-bold text-gold-600">{order.total?.toFixed(2)} DH</span>
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        {order.items?.map((item: any, j: number) => (
+                          <div key={j} className="flex items-center gap-3 bg-cream rounded-lg p-2">
+                            <img src={item.image} alt={item.name} className="w-10 h-10 object-cover rounded-lg" />
+                            <div className="flex-1 min-w-0">
+                              <p className="text-xs font-medium text-charcoal truncate">{item.name}</p>
+                              <p className="text-[11px] text-warm-gray">× {item.quantity}</p>
+                            </div>
+                            <p className="text-xs font-semibold">{(item.price * item.quantity).toFixed(2)} DH</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
           </div>
-        </div>
-      )}
+        );
+      })()}
 
       {/* Profile Tab */}
       {accountTab === 'profile' && (

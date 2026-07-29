@@ -71,6 +71,38 @@ export default function Checkout() {
 
   const isStep1Valid = firstName.trim() && lastName.trim() && email.trim() && phone.trim();
 
+  // Must be logged in to order
+  if (!isLoggedIn && !orderPlaced) {
+    return (
+      <div className="max-w-lg mx-auto px-4 py-20 text-center">
+        <div className="bg-white rounded-2xl border border-gold-100 p-8 lg:p-10 shadow-sm">
+          <div className="w-16 h-16 rounded-full bg-gold-50 flex items-center justify-center mx-auto mb-6">
+            <Lock size={28} className="text-gold-500" />
+          </div>
+          <h1 className="font-serif text-2xl font-bold text-charcoal mb-3">Connexion requise</h1>
+          <p className="text-warm-gray text-sm mb-6 leading-relaxed">
+            Pour passer une commande chez Rimas Jewelry, vous devez être connecté(e) à votre compte.
+            Cela nous permet de sécuriser vos informations et de suivre vos commandes.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Link
+              to="/compte"
+              className="inline-flex items-center justify-center gap-2 bg-gold-500 text-white px-8 py-3.5 rounded-xl font-semibold hover:bg-gold-600 transition-colors text-sm uppercase tracking-wider"
+            >
+              Se connecter / S'inscrire
+            </Link>
+            <Link
+              to="/boutique"
+              className="inline-flex items-center justify-center gap-2 border border-gold-200 text-charcoal px-8 py-3.5 rounded-xl font-medium hover:bg-gold-50 transition-colors text-sm"
+            >
+              Continuer mes achats
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   if (items.length === 0 && !orderPlaced) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-20 text-center">
@@ -104,7 +136,7 @@ export default function Checkout() {
             <HandCoins size={18} className="text-blue-500" /> Remise en main propre
           </p>
           <p className="text-xs text-warm-gray">
-            Nous vous contacterons pour convenir du lieu et de l'heure de remise. 
+            Nous vous contacterons pour convenir du lieu et de l'heure de remise.
             Le paiement se fera {paymentMethod === 'cash' ? 'en espèces à la remise' : 'par virement/carte avant la remise'}.
           </p>
         </div>
@@ -112,10 +144,10 @@ export default function Checkout() {
           <Link to="/boutique" className="inline-flex items-center justify-center gap-2 bg-gold-500 text-white px-8 py-3 rounded-full text-sm font-semibold hover:bg-gold-600 transition-colors">
             Continuer mes achats
           </Link>
-          <a 
-            href="https://www.instagram.com/rimasjew/" 
-            target="_blank" 
-            rel="noopener noreferrer" 
+          <a
+            href="https://www.instagram.com/rimasjew/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 border-2 border-gold-300 text-charcoal px-8 py-3 rounded-full text-sm font-semibold hover:bg-gold-50 transition-colors"
           >
             <MessageCircle size={16} /> Nous contacter sur Instagram
@@ -142,13 +174,12 @@ export default function Checkout() {
           <div key={s.num} className="flex items-center">
             <button
               onClick={() => s.num < step && setStep(s.num as Step)}
-              className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
-                step === s.num
-                  ? 'bg-gold-500 text-white'
-                  : step > s.num
+              className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${step === s.num
+                ? 'bg-gold-500 text-white'
+                : step > s.num
                   ? 'bg-emerald-100 text-emerald-700'
                   : 'bg-gray-100 text-warm-gray'
-              }`}
+                }`}
             >
               {step > s.num ? <Check size={14} /> : <span>{s.num}</span>}
               {s.label}
@@ -165,7 +196,7 @@ export default function Checkout() {
           {step === 1 && (
             <div className="bg-white rounded-2xl border border-gold-100 p-6 lg:p-8">
               <h2 className="font-serif text-xl font-bold mb-6">Vos coordonnées</h2>
-              
+
               {!isLoggedIn && (
                 <div className="mb-6 p-4 bg-gold-50 rounded-xl border border-gold-200">
                   <p className="text-sm text-charcoal">
@@ -178,52 +209,52 @@ export default function Checkout() {
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-sm font-medium mb-2">Prénom *</label>
-                    <input 
-                      type="text" 
-                      required 
+                    <input
+                      type="text"
+                      required
                       value={firstName}
                       onChange={(e) => setFirstName(e.target.value)}
-                      className="w-full border border-gold-200 rounded-xl px-4 py-3 text-sm bg-cream focus:outline-none focus:border-gold-400" 
-                      placeholder="Votre prénom" 
+                      className="w-full border border-gold-200 rounded-xl px-4 py-3 text-sm bg-cream focus:outline-none focus:border-gold-400"
+                      placeholder="Votre prénom"
                     />
                   </div>
                   <div>
                     <label className="block text-sm font-medium mb-2">Nom *</label>
-                    <input 
-                      type="text" 
-                      required 
+                    <input
+                      type="text"
+                      required
                       value={lastName}
                       onChange={(e) => setLastName(e.target.value)}
-                      className="w-full border border-gold-200 rounded-xl px-4 py-3 text-sm bg-cream focus:outline-none focus:border-gold-400" 
-                      placeholder="Votre nom" 
+                      className="w-full border border-gold-200 rounded-xl px-4 py-3 text-sm bg-cream focus:outline-none focus:border-gold-400"
+                      placeholder="Votre nom"
                     />
                   </div>
                 </div>
                 <div>
                   <label className="block text-sm font-medium mb-2">E-mail *</label>
-                  <input 
-                    type="email" 
-                    required 
+                  <input
+                    type="email"
+                    required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full border border-gold-200 rounded-xl px-4 py-3 text-sm bg-cream focus:outline-none focus:border-gold-400" 
-                    placeholder="votre@email.com" 
+                    className="w-full border border-gold-200 rounded-xl px-4 py-3 text-sm bg-cream focus:outline-none focus:border-gold-400"
+                    placeholder="votre@email.com"
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-medium mb-2">Téléphone * <span className="text-warm-gray font-normal">(pour vous contacter pour la remise)</span></label>
-                  <input 
-                    type="tel" 
-                    required 
+                  <input
+                    type="tel"
+                    required
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
-                    className="w-full border border-gold-200 rounded-xl px-4 py-3 text-sm bg-cream focus:outline-none focus:border-gold-400" 
-                    placeholder="+212 6 XX XX XX XX" 
+                    className="w-full border border-gold-200 rounded-xl px-4 py-3 text-sm bg-cream focus:outline-none focus:border-gold-400"
+                    placeholder="+212 6 XX XX XX XX"
                   />
                 </div>
               </div>
-              <button 
-                onClick={() => isStep1Valid && setStep(2)} 
+              <button
+                onClick={() => isStep1Valid && setStep(2)}
                 disabled={!isStep1Valid}
                 className="mt-6 w-full bg-gold-500 text-white py-3.5 rounded-xl font-semibold hover:bg-gold-600 transition-colors text-sm uppercase tracking-wider disabled:opacity-50 disabled:cursor-not-allowed"
               >
@@ -236,7 +267,7 @@ export default function Checkout() {
           {step === 2 && (
             <div className="bg-white rounded-2xl border border-gold-100 p-6 lg:p-8">
               <h2 className="font-serif text-xl font-bold mb-6">Mode de remise</h2>
-              
+
               {/* Remise en main propre - seule option */}
               <div className="border-2 border-gold-500 bg-gold-50 rounded-xl p-5 mb-6">
                 <div className="flex items-start gap-4">
@@ -271,9 +302,9 @@ export default function Checkout() {
                 <MessageCircle size={20} className="text-blue-500 flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="text-sm font-medium text-charcoal mb-1">Vous pouvez aussi nous contacter sur Instagram</p>
-                  <a 
-                    href="https://www.instagram.com/rimasjew/" 
-                    target="_blank" 
+                  <a
+                    href="https://www.instagram.com/rimasjew/"
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="text-sm text-blue-600 hover:text-blue-700 font-medium"
                   >
@@ -284,7 +315,7 @@ export default function Checkout() {
 
               <div>
                 <label className="block text-sm font-medium mb-2">Note / Préférence de lieu (optionnel)</label>
-                <textarea 
+                <textarea
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
                   rows={3}
@@ -309,10 +340,9 @@ export default function Checkout() {
             <div className="bg-white rounded-2xl border border-gold-100 p-6 lg:p-8">
               <h2 className="font-serif text-xl font-bold mb-6">Mode de paiement</h2>
               <div className="space-y-4 mb-6">
-                <label 
-                  className={`flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-colors ${
-                    paymentMethod === 'cash' ? 'border-gold-500 bg-gold-50' : 'border-gold-100 hover:border-gold-300'
-                  }`}
+                <label
+                  className={`flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-colors ${paymentMethod === 'cash' ? 'border-gold-500 bg-gold-50' : 'border-gold-100 hover:border-gold-300'
+                    }`}
                   onClick={() => setPaymentMethod('cash')}
                 >
                   <input type="radio" name="payment" checked={paymentMethod === 'cash'} onChange={() => setPaymentMethod('cash')} className="accent-gold-500" />
@@ -322,10 +352,9 @@ export default function Checkout() {
                     <p className="text-xs text-warm-gray">Payez en espèces lors de la remise en main propre</p>
                   </div>
                 </label>
-                <label 
-                  className={`flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-colors ${
-                    paymentMethod === 'card' ? 'border-gold-500 bg-gold-50' : 'border-gold-100 hover:border-gold-300'
-                  }`}
+                <label
+                  className={`flex items-center gap-4 p-4 rounded-xl border-2 cursor-pointer transition-colors ${paymentMethod === 'card' ? 'border-gold-500 bg-gold-50' : 'border-gold-100 hover:border-gold-300'
+                    }`}
                   onClick={() => setPaymentMethod('card')}
                 >
                   <input type="radio" name="payment" checked={paymentMethod === 'card'} onChange={() => setPaymentMethod('card')} className="accent-gold-500" />
@@ -340,7 +369,7 @@ export default function Checkout() {
               {paymentMethod === 'card' && (
                 <div className="bg-blue-50 rounded-xl p-4 mb-6">
                   <p className="text-sm text-charcoal">
-                    <strong>Instructions :</strong> Après validation de votre commande, nous vous enverrons les coordonnées pour le virement. 
+                    <strong>Instructions :</strong> Après validation de votre commande, nous vous enverrons les coordonnées pour le virement.
                     La remise sera effectuée après réception du paiement.
                   </p>
                 </div>
@@ -349,7 +378,7 @@ export default function Checkout() {
               {paymentMethod === 'cash' && (
                 <div className="bg-emerald-50 rounded-xl p-4 mb-6">
                   <p className="text-sm text-charcoal">
-                    <strong>Paiement en espèces :</strong> Vous paierez directement lors de la remise en main propre. 
+                    <strong>Paiement en espèces :</strong> Vous paierez directement lors de la remise en main propre.
                     Merci de prévoir le montant exact si possible.
                   </p>
                 </div>
@@ -406,21 +435,21 @@ export default function Checkout() {
                       <h4 className="text-sm font-semibold">{item.product.name}</h4>
                       <p className="text-xs text-warm-gray">{item.product.metal} × {item.quantity}</p>
                     </div>
-                    <p className="text-sm font-bold">{(item.product.price * item.quantity).toFixed(2)}€</p>
+                    <p className="text-sm font-bold">{(item.product.price * item.quantity).toFixed(2)} DH</p>
                   </div>
                 ))}
               </div>
 
               {/* Terms */}
               <div className="flex items-start gap-2 mb-6">
-                <input 
-                  type="checkbox" 
+                <input
+                  type="checkbox"
                   checked={acceptTerms}
                   onChange={(e) => setAcceptTerms(e.target.checked)}
-                  className="mt-1 accent-gold-500" 
+                  className="mt-1 accent-gold-500"
                 />
                 <p className="text-xs text-warm-gray">
-                  J'accepte les <a href="#" className="text-gold-500 underline">conditions générales de vente</a> et la <a href="#" className="text-gold-500 underline">politique de confidentialité</a>. 
+                  J'accepte les <a href="#" className="text-gold-500 underline">conditions générales de vente</a> et la <a href="#" className="text-gold-500 underline">politique de confidentialité</a>.
                   Je comprends que la livraison se fait exclusivement par remise en main propre.
                 </p>
               </div>
@@ -429,12 +458,12 @@ export default function Checkout() {
                 <button onClick={() => setStep(3)} className="flex-1 border border-gold-200 py-3.5 rounded-xl font-medium hover:bg-gold-50 transition-colors text-sm">
                   Retour
                 </button>
-                <button 
-                  onClick={handlePlaceOrder} 
+                <button
+                  onClick={handlePlaceOrder}
                   disabled={!acceptTerms}
                   className="flex-1 bg-gold-500 text-white py-3.5 rounded-xl font-semibold hover:bg-gold-600 transition-colors text-sm uppercase tracking-wider flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  <Check size={16} /> Confirmer la commande — {finalTotal.toFixed(2)}€
+                  <Check size={16} /> Confirmer la commande — {finalTotal.toFixed(2)} DH
                 </button>
               </div>
             </div>
@@ -449,17 +478,17 @@ export default function Checkout() {
               {items.map(item => (
                 <div key={item.product.id} className="flex justify-between">
                   <span className="text-warm-gray truncate pr-2">{item.product.name} × {item.quantity}</span>
-                  <span className="font-medium flex-shrink-0">{(item.product.price * item.quantity).toFixed(2)}€</span>
+                  <span className="font-medium flex-shrink-0">{(item.product.price * item.quantity).toFixed(2)} DH</span>
                 </div>
               ))}
               <div className="border-t border-gold-100 pt-3 flex justify-between">
                 <span className="text-warm-gray">Sous-total</span>
-                <span>{total.toFixed(2)}€</span>
+                <span>{total.toFixed(2)} DH</span>
               </div>
               {discount > 0 && (
                 <div className="flex justify-between text-emerald-600">
                   <span>Réduction (-{discount}%)</span>
-                  <span>-{discountAmount.toFixed(2)}€</span>
+                  <span>-{discountAmount.toFixed(2)} DH</span>
                 </div>
               )}
               <div className="flex justify-between">
@@ -468,7 +497,7 @@ export default function Checkout() {
               </div>
               <div className="border-t border-gold-100 pt-3 flex justify-between font-bold text-lg">
                 <span>Total</span>
-                <span className="text-gold-600">{finalTotal.toFixed(2)}€</span>
+                <span className="text-gold-600">{finalTotal.toFixed(2)} DH</span>
               </div>
             </div>
 

@@ -80,7 +80,7 @@ export default function CartDrawer() {
                         </button>
                       </div>
                       <div className="flex items-center gap-3">
-                        <span className="text-sm font-bold">{(item.product.price * item.quantity).toFixed(2)}€</span>
+                        <span className="text-sm font-bold">{(item.product.price * item.quantity).toFixed(2)} DH</span>
                         <button onClick={() => removeFromCart(item.product.id)} className="text-red-400 hover:text-red-600 transition-colors">
                           <Trash2 size={14} />
                         </button>
@@ -116,26 +116,26 @@ export default function CartDrawer() {
             <div className="space-y-2 text-sm">
               <div className="flex justify-between">
                 <span className="text-warm-gray">Sous-total</span>
-                <span>{total.toFixed(2)}€</span>
+                <span>{total.toFixed(2)} DH</span>
               </div>
               {discount > 0 && (
                 <div className="flex justify-between text-emerald-600">
                   <span>Réduction (-{discount}%)</span>
-                  <span>-{discountAmount.toFixed(2)}€</span>
+                  <span>-{discountAmount.toFixed(2)} DH</span>
                 </div>
               )}
               <div className="flex justify-between">
                 <span className="text-warm-gray">Livraison</span>
                 <span className={shippingFree ? 'text-emerald-600 font-medium' : ''}>
-                  {shippingFree ? 'Offerte ✓' : `${shipping.toFixed(2)}€`}
+                  {shippingFree ? 'Offerte ✓' : `${shipping.toFixed(2)} DH`}
                 </span>
               </div>
               {!shippingFree && (
-                <p className="text-[11px] text-gold-500">Plus que {(100 - finalTotal).toFixed(2)}€ pour la livraison offerte</p>
+                <p className="text-[11px] text-gold-500">Plus que {(100 - finalTotal).toFixed(2)} DH pour la livraison offerte</p>
               )}
               <div className="flex justify-between font-bold text-lg pt-2 border-t border-gold-100">
                 <span>Total</span>
-                <span className="text-gold-600">{(finalTotal + shipping).toFixed(2)}€</span>
+                <span className="text-gold-600">{(finalTotal + shipping).toFixed(2)} DH</span>
               </div>
             </div>
 

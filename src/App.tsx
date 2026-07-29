@@ -1,9 +1,11 @@
 import { HashRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, useState, useCallback } from 'react';
+import SplashScreen from './components/SplashScreen';
 import { CartProvider } from './contexts/CartContext';
 import { WishlistProvider } from './contexts/WishlistContext';
 import { AdminProvider, useAdmin } from './contexts/AdminContext';
 import { AuthProvider } from './contexts/AuthContext';
+import { ProductProvider } from './contexts/ProductContext';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
@@ -80,38 +82,52 @@ function AdminLoginRoute() {
 }
 
 export default function App() {
+  const [showSplash, setShowSplash] = useState(() => {
+    return !sessionStorage.getItem('rimas_splash_shown');
+  });
+
+  const handleSplashFinish = useCallback(() => {
+    setShowSplash(false);
+    sessionStorage.setItem('rimas_splash_shown', 'true');
+  }, []);
+
   return (
-    <Router>
-      <ScrollToTop />
-      <AuthProvider>
-        <AdminProvider>
-          <CartProvider>
-            <WishlistProvider>
-              <Routes>
-                {/* Admin Login */}
-                <Route path="/admin/login" element={<AdminLoginRoute />} />
-                
-                {/* Admin redirect */}
-                <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
+    <>
+      {showSplash && <SplashScreen onFinish={handleSplashFinish} />}
+      <Router>
+        <ScrollToTop />
+        <AuthProvider>
+          <AdminProvider>
+            <ProductProvider>
+              <CartProvider>
+                <WishlistProvider>
+                  <Routes>
+                    {/* Admin Login */}
+                    <Route path="/admin/login" element={<AdminLoginRoute />} />
 
-                {/* Admin Protected Routes */}
-                <Route path="/admin" element={<AdminProtected><AdminLayout /></AdminProtected>}>
-                  <Route path="dashboard" element={<AdminDashboard />} />
-                  <Route path="produits" element={<AdminProducts />} />
-                  <Route path="commandes" element={<AdminOrders />} />
-                  <Route path="categories" element={<AdminCategories />} />
-                  <Route path="promos" element={<AdminPromos />} />
-                  <Route path="clients" element={<AdminClients />} />
-                  <Route path="parametres" element={<AdminSettings />} />
-                </Route>
+                    {/* Admin redirect */}
+                    <Route path="/admin" element={<Navigate to="/admin/login" replace />} />
 
-                {/* Storefront Routes */}
-                <Route path="/*" element={<StorefrontLayout />} />
-              </Routes>
-            </WishlistProvider>
-          </CartProvider>
-        </AdminProvider>
-      </AuthProvider>
-    </Router>
+                    {/* Admin Protected Routes */}
+                    <Route path="/admin" element={<AdminProtected><AdminLayout /></AdminProtected>}>
+                      <Route path="dashboard" element={<AdminDashboard />} />
+                      <Route path="produits" element={<AdminProducts />} />
+                      <Route path="commandes" element={<AdminOrders />} />
+                      <Route path="categories" element={<AdminCategories />} />
+                      <Route path="promos" element={<AdminPromos />} />
+                      <Route path="clients" element={<AdminClients />} />
+                      <Route path="parametres" element={<AdminSettings />} />
+                    </Route>
+
+                    {/* Storefront Routes */}
+                    <Route path="/*" element={<StorefrontLayout />} />
+                  </Routes>
+                </WishlistProvider>
+              </CartProvider>
+            </ProductProvider>
+          </AdminProvider>
+        </AuthProvider>
+      </Router>
+    </>
   );
 }

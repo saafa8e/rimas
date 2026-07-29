@@ -65,9 +65,8 @@ export default function ProductCard({ product }: ProductCardProps) {
         <div className="absolute top-3 right-3 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-2 group-hover:translate-x-0">
           <button
             onClick={() => toggleWishlist(product)}
-            className={`w-9 h-9 rounded-full flex items-center justify-center shadow-lg transition-colors ${
-              inWishlist ? 'bg-rose-500 text-white' : 'bg-white text-charcoal hover:bg-rose-50 hover:text-rose-500'
-            }`}
+            className={`w-9 h-9 rounded-full flex items-center justify-center shadow-lg transition-colors ${inWishlist ? 'bg-rose-500 text-white' : 'bg-white text-charcoal hover:bg-rose-50 hover:text-rose-500'
+              }`}
           >
             <Heart size={16} fill={inWishlist ? 'currentColor' : 'none'} />
           </button>
@@ -108,9 +107,9 @@ export default function ProductCard({ product }: ProductCardProps) {
           <span className="text-[11px] text-warm-gray">({product.reviews})</span>
         </div>
         <div className="flex items-center gap-2 mt-2">
-          <span className="text-lg font-bold text-charcoal">{product.price}€</span>
+          <span className="text-lg font-bold text-charcoal">{product.price} DH</span>
           {product.originalPrice && (
-            <span className="text-sm text-warm-gray line-through">{product.originalPrice}€</span>
+            <span className="text-sm text-warm-gray line-through">{product.originalPrice} DH</span>
           )}
           {product.originalPrice && (
             <span className="text-[10px] font-bold text-red-500 bg-red-50 px-2 py-0.5 rounded-full">

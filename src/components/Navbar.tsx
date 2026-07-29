@@ -67,6 +67,7 @@ export default function Navbar() {
                           <Link to="/boutique?category=colliers" className="block text-sm hover:text-gold-500 transition-colors py-1">📿 Colliers</Link>
                           <Link to="/boutique?category=bracelets" className="block text-sm hover:text-gold-500 transition-colors py-1">⌚ Bracelets</Link>
                           <Link to="/boutique?category=boucles-oreilles" className="block text-sm hover:text-gold-500 transition-colors py-1">✨ Boucles d'Oreilles</Link>
+                          <Link to="/boutique?category=parfums" className="block text-sm hover:text-gold-500 transition-colors py-1">🌸 Parfums</Link>
                         </div>
                       </div>
                       <div>
@@ -165,6 +166,7 @@ export default function Navbar() {
                     <Link to="/boutique?category=colliers" onClick={() => setMobileOpen(false)} className="block py-1.5 text-sm">Colliers</Link>
                     <Link to="/boutique?category=bracelets" onClick={() => setMobileOpen(false)} className="block py-1.5 text-sm">Bracelets</Link>
                     <Link to="/boutique?category=boucles-oreilles" onClick={() => setMobileOpen(false)} className="block py-1.5 text-sm">Boucles d'Oreilles</Link>
+                    <Link to="/boutique?category=parfums" onClick={() => setMobileOpen(false)} className="block py-1.5 text-sm">Parfums</Link>
                     <p className="text-xs font-semibold text-gold-500 uppercase tracking-wider mb-1 mt-3">Collections</p>
                     <Link to="/boutique?collection=nouveautes" onClick={() => setMobileOpen(false)} className="block py-1.5 text-sm">Nouveautés</Link>
                     <Link to="/boutique?collection=bestseller" onClick={() => setMobileOpen(false)} className="block py-1.5 text-sm">Best-sellers</Link>

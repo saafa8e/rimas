@@ -1,17 +1,37 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Shield, Truck, RotateCcw, Gem, Star } from 'lucide-react';
-import { products, collections } from '../data/products';
+import { useRef, useState } from 'react';
+import { ArrowRight, Shield, Truck, RotateCcw, Gem, Star, Play, Pause, Volume2, VolumeX } from 'lucide-react';
+import { useProducts } from '../contexts/ProductContext';
 import ProductCard from '../components/ProductCard';
 
 export default function Home() {
+  const { products, collections } = useProducts();
   const bestsellers = products.filter(p => p.badge === 'bestseller' || p.collection.includes('bestseller')).slice(0, 4);
   const newArrivals = products.filter(p => p.badge === 'new' || p.collection.includes('nouveautes')).slice(0, 4);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [isMuted, setIsMuted] = useState(true);
+
+  const togglePlay = () => {
+    if (videoRef.current) {
+      if (isPlaying) { videoRef.current.pause(); } else { videoRef.current.play(); }
+      setIsPlaying(!isPlaying);
+    }
+  };
+
+  const toggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !isMuted;
+      setIsMuted(!isMuted);
+    }
+  };
 
   const categories = [
     { name: 'Bagues', slug: 'bagues', image: '/images/BJK.jpeg', count: products.filter(p => p.category === 'bagues').length },
     { name: 'Colliers', slug: 'colliers', image: '/images/BJK.jpeg', count: products.filter(p => p.category === 'colliers').length },
     { name: 'Bracelets', slug: 'bracelets', image: '/images/FGHJ.jpeg', count: products.filter(p => p.category === 'bracelets').length },
     { name: "Boucles d'Oreilles", slug: 'boucles-oreilles', image: '/images/JH.jpeg', count: products.filter(p => p.category === 'boucles-oreilles').length },
+    { name: 'Parfums', slug: 'parfums', image: '/images/BN.jpeg', count: products.filter(p => p.category === 'parfums').length },
   ];
 
   return (
@@ -19,11 +39,15 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative min-h-[85vh] flex items-center overflow-hidden">
         <div className="absolute inset-0">
-          <img
-            src="/images/BN.jpeg"
-            alt="Rimas Jewelry"
+          <video
+            autoPlay
+            muted
+            loop
+            playsInline
             className="w-full h-full object-cover"
-          />
+          >
+            <source src="/images/rimas-showcase.mp4" type="video/mp4" />
+          </video>
           <div className="absolute inset-0 bg-gradient-to-r from-charcoal/80 via-charcoal/50 to-transparent" />
         </div>
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20">
@@ -62,7 +86,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { icon: Truck, title: 'Livraison Offerte', desc: 'Dès 100€ d\'achat' },
+              { icon: Truck, title: 'Livraison Offerte', desc: 'Dès 100 DH d\'achat' },
               { icon: RotateCcw, title: 'Retours Gratuits', desc: 'Sous 14 jours' },
               { icon: Shield, title: 'Paiement Sécurisé', desc: 'Visa, Mastercard, PayPal' },
               { icon: Gem, title: 'Qualité Garantie', desc: 'Bijoux hypoallergéniques' },
@@ -79,13 +103,62 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ✨ Video Showcase Section */}
+      <section className="py-16 lg:py-24 bg-charcoal overflow-hidden">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-12">
+            <p className="text-gold-400 text-xs font-semibold tracking-[0.3em] uppercase mb-3">Découvrez Rimas</p>
+            <h2 className="font-serif text-3xl lg:text-4xl font-bold text-white mb-4">Notre univers en vidéo</h2>
+            <p className="text-gray-400 text-sm max-w-lg mx-auto">Plongez dans l'art de la bijouterie Rimas. Chaque création est une œuvre d'art, conçue pour sublimer votre élégance.</p>
+          </div>
+          <div className="relative max-w-4xl mx-auto rounded-3xl overflow-hidden shadow-2xl shadow-gold-500/10 border border-gold-700/30">
+            {/* Decorative gold corners */}
+            <div className="absolute top-0 left-0 w-20 h-20 border-t-2 border-l-2 border-gold-500/40 rounded-tl-3xl z-10 pointer-events-none" />
+            <div className="absolute top-0 right-0 w-20 h-20 border-t-2 border-r-2 border-gold-500/40 rounded-tr-3xl z-10 pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-20 h-20 border-b-2 border-l-2 border-gold-500/40 rounded-bl-3xl z-10 pointer-events-none" />
+            <div className="absolute bottom-0 right-0 w-20 h-20 border-b-2 border-r-2 border-gold-500/40 rounded-br-3xl z-10 pointer-events-none" />
+
+            <video
+              ref={videoRef}
+              src="/images/rimas-showcase.mp4"
+              className="w-full aspect-video object-cover"
+              autoPlay
+              muted
+              loop
+              playsInline
+            />
+            {/* Video controls overlay */}
+            <div className="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-6 flex items-end justify-between">
+              <div>
+                <p className="text-gold-400 text-xs font-semibold tracking-wider uppercase">Rimas Jewelry</p>
+                <p className="text-white text-sm font-medium mt-1">L'art de la bijouterie marocaine</p>
+              </div>
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={togglePlay}
+                  className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-gold-500/80 transition-all duration-300 border border-white/20"
+                >
+                  {isPlaying ? <Pause size={16} /> : <Play size={16} />}
+                </button>
+                <button
+                  onClick={toggleMute}
+                  className="w-10 h-10 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center text-white hover:bg-gold-500/80 transition-all duration-300 border border-white/20"
+                >
+                  {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Categories */}
       <section className="py-16 lg:py-24 max-w-7xl mx-auto px-4 sm:px-6">
         <div className="text-center mb-12">
           <p className="text-gold-500 text-xs font-semibold tracking-[0.3em] uppercase mb-3">Nos catégories</p>
           <h2 className="font-serif text-3xl lg:text-4xl font-bold text-charcoal">Trouvez votre bijou idéal</h2>
         </div>
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-6">
           {categories.map((cat) => (
             <Link
               key={cat.slug}

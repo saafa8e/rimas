@@ -1,12 +1,13 @@
 import { useState } from 'react';
-import { products as initialProducts, Product, categoryNames } from '../../data/products';
+import { Product } from '../../data/products';
+import { useProducts } from '../../contexts/ProductContext';
 import {
   Plus, Search, Edit3, Trash2, Eye, Filter, Download,
   Package, CheckCircle, XCircle, X, Save, Upload
 } from 'lucide-react';
 
 export default function AdminProducts() {
-  const [productList, setProductList] = useState<Product[]>(initialProducts);
+  const { products: productList, categoryNames, addProduct, editProduct, deleteProduct, toggleStock } = useProducts();
   const [searchTerm, setSearchTerm] = useState('');
   const [filterCategory, setFilterCategory] = useState('all');
   const [showModal, setShowModal] = useState(false);
@@ -69,29 +70,24 @@ export default function AdminProducts() {
 
   const handleSave = () => {
     if (editingProduct) {
-      setProductList(prev => prev.map(p =>
-        p.id === editingProduct.id
-          ? {
-            ...p,
-            name: formData.name,
-            price: parseFloat(formData.price),
-            originalPrice: formData.originalPrice ? parseFloat(formData.originalPrice) : undefined,
-            category: formData.category,
-            metal: formData.metal,
-            color: formData.color,
-            style: formData.style,
-            description: formData.description,
-            materials: formData.materials,
-            dimensions: formData.dimensions,
-            care: formData.care,
-            inStock: formData.inStock,
-            badge: (formData.badge || undefined) as Product['badge'],
-          }
-          : p
-      ));
+      editProduct(editingProduct.id, {
+        name: formData.name,
+        price: parseFloat(formData.price),
+        originalPrice: formData.originalPrice ? parseFloat(formData.originalPrice) : undefined,
+        category: formData.category,
+        metal: formData.metal,
+        color: formData.color,
+        style: formData.style,
+        description: formData.description,
+        materials: formData.materials,
+        dimensions: formData.dimensions,
+        care: formData.care,
+        inStock: formData.inStock,
+        badge: (formData.badge || undefined) as Product['badge'],
+      });
     } else {
       const newProduct: Product = {
-        id: Math.max(...productList.map(p => p.id)) + 1,
+        id: Math.max(0, ...productList.map(p => p.id)) + 1,
         name: formData.name,
         price: parseFloat(formData.price),
         originalPrice: formData.originalPrice ? parseFloat(formData.originalPrice) : undefined,
@@ -110,18 +106,18 @@ export default function AdminProducts() {
         reviews: 0,
         badge: (formData.badge || undefined) as Product['badge'],
       };
-      setProductList(prev => [...prev, newProduct]);
+      addProduct(newProduct);
     }
     setShowModal(false);
   };
 
   const handleDelete = (id: number) => {
-    setProductList(prev => prev.filter(p => p.id !== id));
+    deleteProduct(id);
     setDeleteConfirm(null);
   };
 
-  const toggleStock = (id: number) => {
-    setProductList(prev => prev.map(p => p.id === id ? { ...p, inStock: !p.inStock } : p));
+  const handleToggleStock = (id: number) => {
+    toggleStock(id);
   };
 
   return (
@@ -199,15 +195,14 @@ export default function AdminProducts() {
                         <p className="text-xs text-gray-400">{product.metal}</p>
                       </div>
                       {product.badge && (
-                        <span className={`hidden xl:inline-block px-2 py-0.5 rounded text-[10px] font-semibold uppercase ${
-                          product.badge === 'new' ? 'bg-emerald-100 text-emerald-700' :
+                        <span className={`hidden xl:inline-block px-2 py-0.5 rounded text-[10px] font-semibold uppercase ${product.badge === 'new' ? 'bg-emerald-100 text-emerald-700' :
                           product.badge === 'bestseller' ? 'bg-blue-100 text-blue-700' :
-                          product.badge === 'limited' ? 'bg-purple-100 text-purple-700' :
-                          'bg-red-100 text-red-700'
-                        }`}>
+                            product.badge === 'limited' ? 'bg-purple-100 text-purple-700' :
+                              'bg-red-100 text-red-700'
+                          }`}>
                           {product.badge === 'new' ? 'Nouveau' :
-                           product.badge === 'bestseller' ? 'Best-seller' :
-                           product.badge === 'limited' ? 'Limité' : 'Promo'}
+                            product.badge === 'bestseller' ? 'Best-seller' :
+                              product.badge === 'limited' ? 'Limité' : 'Promo'}
                         </span>
                       )}
                     </div>
@@ -217,20 +212,19 @@ export default function AdminProducts() {
                   </td>
                   <td className="px-5 py-4">
                     <div>
-                      <span className="text-sm font-semibold text-gray-900">{product.price} €</span>
+                      <span className="text-sm font-semibold text-gray-900">{product.price} DH</span>
                       {product.originalPrice && (
-                        <span className="text-xs text-gray-400 line-through ml-1">{product.originalPrice} €</span>
+                        <span className="text-xs text-gray-400 line-through ml-1">{product.originalPrice} DH</span>
                       )}
                     </div>
                   </td>
                   <td className="px-5 py-4 hidden sm:table-cell">
                     <button
-                      onClick={() => toggleStock(product.id)}
-                      className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${
-                        product.inStock
-                          ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                          : 'bg-red-50 text-red-700 hover:bg-red-100'
-                      }`}
+                      onClick={() => handleToggleStock(product.id)}
+                      className={`flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-medium transition-colors ${product.inStock
+                        ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                        : 'bg-red-50 text-red-700 hover:bg-red-100'
+                        }`}
                     >
                       {product.inStock ? <><CheckCircle size={12} /> En stock</> : <><XCircle size={12} /> Rupture</>}
                     </button>
@@ -335,7 +329,7 @@ export default function AdminProducts() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Prix (€) *</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Prix (DH) *</label>
                   <input
                     type="number"
                     value={formData.price}
@@ -346,7 +340,7 @@ export default function AdminProducts() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">Ancien prix (€)</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-1">Ancien prix (DH)</label>
                   <input
                     type="number"
                     value={formData.originalPrice}
